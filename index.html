@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>แผนเงินรายเดือน</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="เมนูหลัก">
+        <div class="brand">
+          <div class="brand-mark">฿</div>
+          <div>
+            <strong>MoneyPlan</strong>
+            <span>แผนเงินส่วนตัว</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-scroll-target="overview">
+            <span class="icon" aria-hidden="true">⌂</span>
+            <span>ภาพรวม</span>
+          </button>
+          <button class="nav-item" type="button" data-scroll-target="entry">
+            <span class="icon" aria-hidden="true">＋</span>
+            <span>บันทึกรายการ</span>
+          </button>
+          <button class="nav-item" type="button" data-scroll-target="forecast">
+            <span class="icon" aria-hidden="true">◷</span>
+            <span>แผนล่วงหน้า</span>
+          </button>
+          <button class="nav-item" type="button" data-scroll-target="template">
+            <span class="icon" aria-hidden="true">□</span>
+            <span>เทมเพลต</span>
+          </button>
+          <button class="nav-item" type="button" data-scroll-target="assistant">
+            <span class="icon" aria-hidden="true">◇</span>
+            <span>ผู้ช่วย AI</span>
+          </button>
+        </nav>
+
+        <section class="mini-panel">
+          <span class="panel-label">สถานะเดือนนี้</span>
+          <strong data-health-title>กำลังคำนวณ</strong>
+          <p data-health-note>เพิ่มรายการรายรับรายจ่ายเพื่อดูสถานะจริงของเดือนนี้</p>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar" id="overview">
+          <div>
+            <p class="eyebrow" data-month-label>เดือนนี้</p>
+            <h1>ภาพรวมการเงิน</h1>
+          </div>
+          <div class="toolbar">
+            <button class="icon-button" type="button" title="รีเซ็ตข้อมูลตัวอย่าง" aria-label="รีเซ็ตข้อมูลตัวอย่าง" data-reset>
+              <span aria-hidden="true">↺</span>
+            </button>
+            <button class="icon-button" type="button" title="ส่งออกข้อมูล" aria-label="ส่งออกข้อมูล" data-export>
+              <span aria-hidden="true">⇩</span>
+            </button>
+            <button class="primary-button" type="button" data-scroll-target="entry">
+              <span aria-hidden="true">＋</span>
+              เพิ่มรายการ
+            </button>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="สรุปการเงิน">
+          <article class="metric income">
+            <span>รายรับ</span>
+            <strong data-total-income>฿0</strong>
+            <small data-income-note>รวมรายรับเดือนนี้</small>
+          </article>
+          <article class="metric expense">
+            <span>รายจ่าย</span>
+            <strong data-total-expense>฿0</strong>
+            <small data-expense-note>รวมรายจ่ายเดือนนี้</small>
+          </article>
+          <article class="metric saving">
+            <span>เงินออม</span>
+            <strong data-total-saving>฿0</strong>
+            <small data-saving-note>ตั้งเป้าออม 25% ของรายรับ</small>
+          </article>
+          <article class="metric balance">
+            <span>คงเหลือ</span>
+            <strong data-balance>฿0</strong>
+            <small data-balance-note>รายรับ - รายจ่าย - เงินออม</small>
+          </article>
+        </section>
+
+        <section class="work-grid">
+          <section class="panel form-panel" id="entry">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">ใช้งานจริง</p>
+                <h2>เพิ่มรายรับรายจ่าย</h2>
+              </div>
+              <span class="status-dot" data-save-status>บันทึกอัตโนมัติ</span>
+            </div>
+
+            <form class="entry-form" data-entry-form>
+              <label>
+                <span>ประเภท</span>
+                <select name="type" required>
+                  <option value="expense">รายจ่าย</option>
+                  <option value="income">รายรับ</option>
+                  <option value="saving">เงินออม</option>
+                </select>
+              </label>
+              <label>
+                <span>หมวดหมู่</span>
+                <select name="category" required>
+                  <option value="จำเป็น">จำเป็น</option>
+                  <option value="อาหาร">อาหาร</option>
+                  <option value="เดินทาง">เดินทาง</option>
+                  <option value="ความสุข">ความสุข</option>
+                  <option value="หนี้">หนี้</option>
+                  <option value="ออม">ออม</option>
+                  <option value="รายรับ">รายรับ</option>
+                  <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+              </label>
+              <label>
+                <span>ชื่อรายการ</span>
+                <input name="name" type="text" placeholder="เช่น ค่าอาหารกลางวัน" required>
+              </label>
+              <label>
+                <span>จำนวนเงิน</span>
+                <input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required>
+              </label>
+              <label>
+                <span>วันที่</span>
+                <input name="date" type="date" required>
+              </label>
+              <button class="primary-button" type="submit">บันทึกรายการ</button>
+            </form>
+          </section>
+
+          <section class="panel ai-panel" id="assistant">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">AI Assistant</p>
+                <h2>ผู้ช่วยจัดสรรเงิน</h2>
+              </div>
+              <span class="status-dot">พร้อม</span>
+            </div>
+            <div class="assistant-card">
+              <p data-assistant-output>เพิ่มข้อมูลจริง แล้วผู้ช่วยจะช่วยอ่านภาพรวมและแนะนำการจัดสรรเงินให้เหมาะกับเดือนนี้</p>
+            </div>
+            <div class="quick-prompts">
+              <button type="button" data-prompt="reduce">เดือนนี้ควรลดอะไร?</button>
+              <button type="button" data-prompt="forecast">วางแผนอีก 6 เดือน</button>
+              <button type="button" data-prompt="split">ควรแบ่งเงินยังไง?</button>
+            </div>
+            <label class="chat-box">
+              <span>ถามผู้ช่วย</span>
+              <textarea rows="3" data-question placeholder="เช่น ถ้าอยากเก็บเงิน 50,000 ใน 8 เดือน ต้องออมเดือนละเท่าไหร่?"></textarea>
+            </label>
+            <button class="primary-button full" type="button" data-ask-ai>ถาม AI</button>
+          </section>
+        </section>
+
+        <section class="work-grid">
+          <section class="panel budget-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">การจัดสรรเงิน</p>
+                <h2>งบรายเดือน</h2>
+              </div>
+              <div class="segmented" role="group" aria-label="ช่วงเวลา">
+                <button class="selected" type="button">เดือนนี้</button>
+                <button type="button">3 เดือน</button>
+                <button type="button">ปีนี้</button>
+              </div>
+            </div>
+
+            <div class="budget-list" data-budget-list></div>
+          </section>
+
+          <section class="panel transaction-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">รายการ</p>
+                <h2>รายการล่าสุด</h2>
+              </div>
+              <button class="ghost-button" type="button" data-clear-all>ล้างข้อมูล</button>
+            </div>
+            <div class="transactions" data-transaction-list></div>
+          </section>
+        </section>
+
+        <section class="work-grid">
+          <section class="panel template-panel" id="template">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">เดือนถัดไป</p>
+                <h2>เทมเพลตค่าใช้จ่าย</h2>
+              </div>
+              <span class="status-dot" data-template-total>รวม ฿0.00</span>
+            </div>
+
+            <form class="entry-form" data-template-form>
+              <label>
+                <span>ชื่อค่าใช้จ่าย</span>
+                <input name="name" type="text" placeholder="เช่น ค่าเช่าบ้าน" required>
+              </label>
+              <label>
+                <span>หมวดหมู่</span>
+                <select name="category" required>
+                  <option value="จำเป็น">จำเป็น</option>
+                  <option value="อาหาร">อาหาร</option>
+                  <option value="เดินทาง">เดินทาง</option>
+                  <option value="ความสุข">ความสุข</option>
+                  <option value="หนี้">หนี้</option>
+                  <option value="ออม">ออม</option>
+                  <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+              </label>
+              <label>
+                <span>จำนวนเงิน</span>
+                <input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required>
+              </label>
+              <label>
+                <span>วันที่เริ่มผ่อน</span>
+                <input name="startDate" type="date">
+              </label>
+              <label>
+                <span>วันที่สิ้นสุด</span>
+                <input name="endDate" type="date">
+              </label>
+              <button class="primary-button" type="submit">เพิ่มเทมเพลต</button>
+            </form>
+          </section>
+
+          <section class="panel template-list-panel">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">แผนที่บันทึกไว้</p>
+                <h2>ต้องจ่ายรอบหน้า</h2>
+              </div>
+              <button class="ghost-button" type="button" data-clear-templates>ล้างเทมเพลต</button>
+            </div>
+            <div class="transactions" data-template-list></div>
+          </section>
+        </section>
+
+        <section class="bottom-grid">
+          <section class="panel forecast-panel" id="forecast">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">แผนล่วงหน้า</p>
+                <h2>เงินคงเหลือ 6 เดือน</h2>
+              </div>
+              <button class="ghost-button" type="button" data-recalculate>คำนวณใหม่</button>
+            </div>
+            <div class="forecast-chart" aria-label="กราฟเงินคงเหลือ" data-forecast-chart></div>
+          </section>
+
+          <section class="panel goal-panel">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">เป้าหมาย</p>
+                <h2>เงินฉุกเฉิน</h2>
+              </div>
+              <strong data-emergency-percent>0%</strong>
+            </div>
+            <div class="goal-meter">
+              <span data-emergency-bar></span>
+            </div>
+            <p class="goal-note" data-emergency-note>ตั้งเป้าเงินฉุกเฉิน 3 เดือนของรายจ่ายเฉลี่ย</p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
